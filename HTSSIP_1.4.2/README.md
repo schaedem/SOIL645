@@ -1,4 +1,4 @@
-HTSSIP 1.4.2 (updated for current R)
+HTSSIP 1.4.2
 ====================================
 
 **This is an unofficial update of the HTSSIP package, not the original.** HTSSIP was written by Nicholas Youngblut and Samuel Barnett in the Buckley Lab at Cornell University. If you use it, please cite the original package:
