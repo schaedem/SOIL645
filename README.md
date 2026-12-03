@@ -4,10 +4,10 @@ Course materials for SOIL 645, including the DNA-SIP computing assignment.
 
 ## Contents
 
-| Folder | What's in it |
+| Folder | Content |
 | --- | --- |
-| `HTSSIP_1.4.2/` | An updated version of the HTSSIP R package that runs on current R |
-| `data/` | Data for the DNA-SIP computing assignment |
+| `HTSSIP_1.4.2` | An updated version of the HTSSIP R package that runs on current R |
+| `data` | Data for the DNA-SIP computing assignment |
 
 ## HTSSIP 1.4.2
 
