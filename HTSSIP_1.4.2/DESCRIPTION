@@ -1,0 +1,30 @@
+Package: HTSSIP
+Type: Package
+Title: High Throughput Sequencing of Stable Isotope Probing Data
+        Analysis
+Version: 1.4.2
+Authors@R: c(
+    person("Nicholas", "Youngblut", email="nyoungb2@gmail.com", role=c("aut")),
+    person("Samuel", "Barnett", email="seb369@cornell.edu", role=c("cre", "ctb"))
+    )
+Maintainer: Samuel Barnett <seb369@cornell.edu>
+Description: Functions for analyzing high throughput sequencing 
+    stable isotope probing (HTS-SIP) data.
+    Analyses include high resolution stable isotope probing (HR-SIP),
+    multi-window high resolution stable isotope probing (MW-HR-SIP), 
+    and quantitative stable isotope probing (q-SIP). 
+License: GPL-2 | file LICENSE
+LazyData: TRUE
+Depends: R (>= 3.4.0)
+Imports: igraph(>= 1.1.2), ape(>= 4.1), magrittr (>= 1.5), stringr (>=
+        1.2.0), plyr (>= 1.8.4), dplyr (>= 1.1.0), tidyr (>= 1.1.0),
+        ggplot2 (>= 2.2.1), vegan (>= 2.4.0), DESeq2 (>= 1.16.1),
+        phyloseq (>= 1.20.0), coenocliner (>= 0.2.2), rlang (>= 1.0.0)
+RoxygenNote: 6.1.1
+Encoding: UTF-8
+Suggests: testthat, knitr, rmarkdown, doParallel
+VignetteBuilder: knitr
+NeedsCompilation: no
+Packaged: 2026-11-14 00:14:19 UTC; root
+Author: Nicholas Youngblut [aut],
+  Samuel Barnett [cre, ctb]

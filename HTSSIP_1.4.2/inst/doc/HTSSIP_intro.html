@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Nick Youngblut" />
+
+<meta name="date" content="2026-11-13" />
+
+<title>HTSSIP introduction</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">HTSSIP introduction</h1>
+<h4 class="author">Nick Youngblut</h4>
+<h4 class="date">2026-11-13</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#hts-sip-introduction" id="toc-hts-sip-introduction">HTS-SIP introduction</a>
+<ul>
+<li><a href="#background" id="toc-background">Background</a>
+<ul>
+<li><a href="#stable-isotope-probing" id="toc-stable-isotope-probing">Stable Isotope Probing</a></li>
+<li><a href="#hts-sip" id="toc-hts-sip">HTS-SIP</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#htssip-package-data" id="toc-htssip-package-data">HTSSIP
+package data</a>
+<ul>
+<li><a href="#experiment-overview" id="toc-experiment-overview">Experiment overview</a></li>
+<li><a href="#sample-metadata" id="toc-sample-metadata">Sample
+metadata</a></li>
+<li><a href="#parsing-the-dataset" id="toc-parsing-the-dataset">Parsing
+the dataset</a></li>
+</ul></li>
+<li><a href="#references-for-methods-in-htssip" id="toc-references-for-methods-in-htssip">References for methods in
+HTSSIP</a></li>
+<li><a href="#session-info" id="toc-session-info">Session info</a></li>
+</ul>
+</div>
+
+<hr />
+<p><strong>HTSSIP</strong> is a package for analyzing high throughput
+sequence (HTS) data from DNA- or RNA-based stable isotope probing (SIP)
+experiments.</p>
+<p>I recommend starting with this introductory vignette, then checking
+out the other vignettes:</p>
+<ul>
+<li><strong>Dataset exploration</strong>
+<ul>
+<li><a href="beta_diversity_ordinations.html">Beta diversity ordinations
+of gradient fraction communities</a></li>
+<li><a href="BD_shifts.html">Whole-community BD shift plots</a></li>
+</ul></li>
+<li><strong>Dataset simulation</strong>
+<ul>
+<li><a href="HTSSIP_sim.html">HTS-SIP dataset simulation</a></li>
+</ul></li>
+<li><strong>Detecting incorporators</strong>
+<ul>
+<li><a href="heavy_SIP.html">heavy-SIP</a></li>
+<li><a href="MW_HR_SIP.html">HR-SIP &amp; MW-HR-SIP</a></li>
+<li><a href="qSIP.html">q-SIP</a></li>
+</ul></li>
+<li><strong>Quantifying the amount of isotope incorporated</strong>
+<ul>
+<li><a href="quant_incorp.html">quantifying incorporation</a></li>
+</ul></li>
+</ul>
+<div id="hts-sip-introduction" class="section level1">
+<h1>HTS-SIP introduction</h1>
+<p>The goal of HTS-SIP methods is to accurately determine which taxa
+(e.g., bacterial 16S rRNA OTUs) have incorporated isotopically labed
+substrate into biomass. By correctly identifying these ‘incorporators’,
+a number of fundamental questions about microbial ecology can be
+investigated, such as:</p>
+<ul>
+<li><strong>the microbial food web</strong>
+<ul>
+<li>e.g., Which bacteria contribute to each step of biomass breakdown in
+soil?</li>
+</ul></li>
+<li><strong>taxonomic conservatism of ecological roles</strong>
+<ul>
+<li>e.g., Is taxonomic relatedness a good predictor of functional
+similarity (similar niche)?</li>
+<li>e.g., Do OTU groupings accurately delimit functionally coherent
+individuals?</li>
+</ul></li>
+<li><strong>competition and mutualism </strong>
+<ul>
+<li>e.g., Which microbes will (or will not) stabily coexist in a
+particular environment?</li>
+</ul></li>
+<li><strong>how microbial physiology can dictate biogeographic
+patterns</strong>
+<ul>
+<li>e.g., Is the biogeography distribution of cellulose specialists more
+patchy than carbon source generalists?</li>
+</ul></li>
+<li><strong>the prevalence of functional redundancy and community
+stability (resilience and resistance)</strong>
+<ul>
+<li>e.g., Do many microbes consume the same substrates? How can this
+affect stability of the microbial community and the ecosystem processes
+mediated by members of the community?</li>
+</ul></li>
+</ul>
+<div id="background" class="section level2">
+<h2>Background</h2>
+<p>Note: I’m going to just refer to DNA-SIP, but most of this also
+applies to RNA-SIP.</p>
+<div id="stable-isotope-probing" class="section level3">
+<h3>Stable Isotope Probing</h3>
+<p>In theory, if a taxon incorporates isotopically labeled substrate,
+then its DNA with be ‘heavier’ than if that same taxon had instead
+incorporated unlabeled substrate. By ‘heavier’, I mean that the DNA with
+have a higher buoyant density (BD) in a CsCl gradient. So, if you were
+to load isotopically labeled DNA into one CsCl gradient and unlabeled
+DNA (from the same taxon) in another CsCl gradient, then the labeled DNA
+with appear shifted to a heavier BD than the unlabeled DNA. The DNA
+should be more or less normally distributed in each gradient, so picture
+a Gaussian distribution that shifts from a ‘light’ BD to a ‘heavy’ BD
+between the control and treatment gradients. This is the basics of
+stable isotope probing, which is a powerful method because it can be
+used to detect which taxa <em>in an entire community</em> consumed
+particular substrates (e.g., cellulose).</p>
+<p>If ‘heavy’ DNA is shifted from ‘light’ DNA, why are both a control
+and treatment gradient needed instead of just carefully separating out
+the ‘heavy’ DNA band from the ‘light’ DNA band in just one gradient?
+While this technique used be done in older SIP studies, the main problem
+is the BD of DNA is also a factor of G+C content (&amp; some other
+factors). DNA with a higher G+C content has a ‘heavier’ BD. So, labeled,
+low G+C DNA can easily overlap with unlabeled high G+C DNA.</p>
+<p>Let’s consider a simple DNA-SIP experiment. A basic SIP experiment
+could consist of incubating aliquots of soil with either 13C-glucose
+(treatment) or 12C-glucose (the corresponding control). The DNA is then
+extracted from each soil sample, and heavy DNA is separated (at least
+partially) from light DNA using CsCl gradient ultra centrifugation. Now,
+the challenge is to accurately determine the location of each taxon’s
+DNA in each of the 2 gradients in order to identify which taxa ‘shifted’
+in the labeled treatment gradient due to isotope incorporation. Prior to
+the rise of high throughput sequencing (HTS) methods, this task was very
+difficult due to the limited throughput and taxonomic resolution of
+molecular fingerprinting and Sanger sequencing.</p>
+</div>
+<div id="hts-sip" class="section level3">
+<h3>HTS-SIP</h3>
+<p>With high throughput sequencing, the taxonomic composition can be
+assessed at many points along a CsCl gradient by fractionating the
+gradient and sequencing the DNA in each fraction (note: I’m just going
+to focus on 16S rRNA sequencing, but fungal-ITS or metagenomic
+sequencing are also effective HTS-SIP methods). A large number of
+gradient fractions can be sequenced, which can help pinpoint the exact
+BD density range that each OTU occupies. For a typical HR-SIP
+experiment, ~20-30 fractions from each gradient are often sequenced.</p>
+<p>Now remember, we are trying to use HTS-SIP to identify ‘BD shifts’,
+which indicate isotope incorporation. This is done by comparing
+labeled-treatment gradients to their corresponding unlabeled control
+gradients. Optimally, we’d be able to measure the <em>absolute</em>
+abundance of each taxon’s OTU in each gradient fraction in order to get
+an idea where the Gaussian distribution of that OTU’s DNA is in the
+gradient.</p>
+<p>The major challenge of analyzing HTS data is that the data is
+compositional, in that the total number of sequences in a sample does
+not provide any information on the total numbers of each taxon in the
+sample. This is why relative abundances of OTUs are shown in most
+microbiome papers. Therefore, we have to try to determine the absolute
+abundance Gaussian distributions of each OTU in each gradient based on
+compositional 16S rRNA sequence data. Various HTS-SIP data analysis
+methods have be developed to address this challenge (e.g., HR-SIP and
+q-SIP). This R package was developed to easily implement on your own
+data, so that you can compare the results (and possible develop new
+methods). For more information on SIP and HTS-SIP, check out these
+references:</p>
+<ul>
+<li><strong>DNA SIP</strong>
+<ul>
+<li>Neufeld, Josh D., Jyotsna Vohra, Marc G. Dumont, Tillmann Lueders,
+Mike Manefield, Michael W. Friedrich, and J. Colin Murrell. 2007. “DNA
+Stable-Isotope Probing.” Nature Protocols 2 (4): 860–66.</li>
+<li>Buckley, Daniel H., Varisa Huangyutitham, Shi-Fang Hsu, and Tyrrell
+A. Nelson. 2007. “Stable Isotope Probing with 15N Achieved by
+Disentangling the Effects of Genome G+C Content and Isotope Enrichment
+on DNA Density.” Applied and Environmental Microbiology 73 (10):
+3189–95.</li>
+<li>Youngblut, Nicholas D. and Daniel H. Buckley. 2014. “Intra-Genomic
+Variation in G + C Content and Its Implications for DNA Stable Isotope
+Probing.” Environmental Microbiology Reports 6 (6): 767–75.</li>
+</ul></li>
+<li><strong>HR-SIP</strong>
+<ul>
+<li>Pepe-Ranney, Charles, Chantal Koechli, Ruth Potrafka, Cheryl Andam,
+Erin Eggleston, Ferran Garcia-Pichel, and Daniel H. Buckley. 2015.
+“Non-Cyanobacterial Diazotrophs Mediate Dinitrogen Fixation in
+Biological Soil Crusts during Early Crust Formation.” The ISME
+Journal.</li>
+<li>Pepe-Ranney, Charles, Ashley N. Campbell, Chantal N. Koechli, Sean
+Berthrong, and Daniel H. Buckley. 2016. “Unearthing the Ecology of Soil
+Microorganisms Using a High Resolution DNA-SIP Approach to Explore
+Cellulose and Xylose Metabolism in Soil.” Terrestrial Microbiology,
+703.</li>
+</ul></li>
+<li><strong>MW-HR-SIP</strong>
+<ul>
+<li>Youngblut, Nicholas D., Samuel E. Barnett, and Daniel H. Buckley.
+2018. “SIPSim: A Modeling Toolkit to Predict Accuracy and Aid Design of
+DNA-SIP Experiments”. Frontiers in Microbiology, 9: 570.</li>
+</ul></li>
+<li><strong>qSIP</strong>
+<ul>
+<li>Hungate, Bruce A., Rebecca L. Mau, Egbert Schwartz, J. Gregory
+Caporaso, Paul Dijkstra, Natasja van Gestel, Benjamin J. Koch, et
+al. 2015. “Quantitative Microbial Ecology Through Stable Isotope
+Probing.” Applied and Environmental Microbiology, August,
+AEM.02280–15.</li>
+</ul></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="htssip-package-data" class="section level1">
+<h1>HTSSIP package data</h1>
+<p>The <code>phyloseq</code> R package provides some great functions for
+importing and analyzing microbiome data in R. So instead of reinventing
+the wheel, HTSSIP utilizes Phyloseq objects as input. See the <a href="https://github.com/joey711/phyloseq">GitHub page</a> or the <a href="http://joey711.github.io/phyloseq/">package website</a> for more
+info about the phyloseq.</p>
+<p>The basic HTS-SIP dataset in the <code>HTSSIP</code> package consists
+of three CsCl 3 gradients, each with ~24 samples (gradient fractions).
+There are 2 treatment gradients, which contained DNA extracted from
+microcosms recieving both cellulose and glucose, but only one substrate
+was 13C-labeled for each treatment. For example, the 13C-cellulose
+(13C-Cel) treatment recieved 13C-cellulose and 12C-glucose. This
+experimental design had the benefit of requiring only one 12C-control
+that recieved 12C-cellulose and 12C-glucose.</p>
+<p>First, let’s load some packages including <code>HTSSIP</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(HTSSIP)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(phyloseq)</span></code></pre></div>
+<p>Now, let’s check out the HTSSIP phyloseq object that we will be using
+in the other vignettes.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>physeq_S2D2</span></code></pre></div>
+<pre><code>## phyloseq-class experiment-level object
+## otu_table()   OTU Table:         [ 1072 taxa and 139 samples ]
+## sample_data() Sample Data:       [ 139 samples by 17 sample variables ]
+## tax_table()   Taxonomy Table:    [ 1072 taxa by 8 taxonomic ranks ]
+## phy_tree()    Phylogenetic Tree: [ 1072 tips and 1071 internal nodes ]</code></pre>
+<p>The “S2D2” part of the name stands for: 2 substrates assessed at 2
+time points.</p>
+<div id="experiment-overview" class="section level3">
+<h3>Experiment overview</h3>
+<p>The dataset is from a larger SIP experiment in which labeled
+substrates were incubated with 15 g of soil in microcosms. The
+microcosms were destructively sampled at certain numbers of days from
+the initial substrate addition. The DNA was extracted and loaded into
+CsCl gradients. Importantly, each microcosm recieved the same amount of
+all substrates used in the experiment, but only one of the substrates
+was 13C labeled for each labeled treatment, while the unlabeled controls
+recieved all 12C unlabeled versions. This design allowed for only one
+12C control microcosm per time point (instead of 1 control per labeled
+substrate). Approximately 24 gradient fractions from each gradient were
+sequenced with MiSeq 16S rRNA sequencing.</p>
+<p>The dataset subset that we’ll be using consists of samples 6 CsCl
+gradients:</p>
+<ol style="list-style-type: decimal">
+<li>12C-Con, Day 3</li>
+<li>13C-Glu, Day 3</li>
+<li>13C-Cel, Day 3</li>
+<li>12C-Con, Day 14</li>
+<li>13C-Glu, Day 14</li>
+<li>13C-Cel, Day 14</li>
+</ol>
+<p>Important note: The dataset used in this example has been filtered
+such that all OTUs have over 300 reads. This is not a standard operation
+but has been done here to reduce the size of the dataset and the
+processing time.</p>
+<p>Notes:</p>
+<ul>
+<li>“12C-Con” stands for the unlabeled control</li>
+<li>“13C-Glu” and “13C-Cel” stand for 13C-glucose and 13C-cellulose,
+respectively</li>
+<li>“Day” is the number of days from substrate addition to harvest</li>
+</ul>
+</div>
+<div id="sample-metadata" class="section level3">
+<h3>Sample metadata</h3>
+<p>Here’s a look at (some) of the sample metadata. Note that
+<code>Bouyant_density</code> is one of the columns. This is necessary
+for many of the analyses in <code>HTSSIP}</code></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>physeq_S2D2 <span class="sc">%&gt;%</span> sample_data <span class="sc">%&gt;%</span> .[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div>
+<pre><code>##                              X.Sample primer_number fwd_barcode rev_barcode
+## 12C-Con.D14.R1_F17 12C-Con.D14.R1_F17            38    CGTGAGTG    TGAGTACG
+## 13C-Cel.D3.R1_F21   13C-Cel.D3.R1_F21             7    GGATATCT    CGAGAGTT
+## 13C-Cel.D3.R1_F20   13C-Cel.D3.R1_F20             6    CGTGAGTG    CGAGAGTT
+## 13C-Cel.D14.R1_F12 13C-Cel.D14.R1_F12            57    ATCGTACG    CGAGCGAC
+##                    Substrate Day Microcosm_replicate Fraction Buoyant_density
+## 12C-Con.D14.R1_F17   12C-Con  14                   1       17        1.715475
+## 13C-Cel.D3.R1_F21    13C-Cel   3                   1       21        1.705640
+## 13C-Cel.D3.R1_F20    13C-Cel   3                   1       20        1.706186
+## 13C-Cel.D14.R1_F12   13C-Cel  14                   1       12        1.735145
+##                    Sample_type
+## 12C-Con.D14.R1_F17     unknown
+## 13C-Cel.D3.R1_F21      unknown
+## 13C-Cel.D3.R1_F20      unknown
+## 13C-Cel.D14.R1_F12     unknown</code></pre>
+<p>To check the formatting of the phyloseq object:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Our phyloseq object should be formatted correctly (no errors)</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>physeq_S2D2 <span class="ot">=</span> <span class="fu">physeq_format</span>(physeq_S2D2)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>physeq_S2D2 <span class="sc">%&gt;%</span> sample_data <span class="sc">%&gt;%</span> .[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div>
+<pre><code>##                              X.Sample primer_number fwd_barcode rev_barcode
+## 12C-Con.D14.R1_F17 12C-Con.D14.R1_F17            38    CGTGAGTG    TGAGTACG
+## 13C-Cel.D3.R1_F21   13C-Cel.D3.R1_F21             7    GGATATCT    CGAGAGTT
+## 13C-Cel.D3.R1_F20   13C-Cel.D3.R1_F20             6    CGTGAGTG    CGAGAGTT
+## 13C-Cel.D14.R1_F12 13C-Cel.D14.R1_F12            57    ATCGTACG    CGAGCGAC
+##                    Substrate Day Microcosm_replicate Fraction Buoyant_density
+## 12C-Con.D14.R1_F17   12C-Con  14                   1       17        1.715475
+## 13C-Cel.D3.R1_F21    13C-Cel   3                   1       21        1.705640
+## 13C-Cel.D3.R1_F20    13C-Cel   3                   1       20        1.706186
+## 13C-Cel.D14.R1_F12   13C-Cel  14                   1       12        1.735145
+##                    Sample_type
+## 12C-Con.D14.R1_F17     unknown
+## 13C-Cel.D3.R1_F21      unknown
+## 13C-Cel.D3.R1_F20      unknown
+## 13C-Cel.D14.R1_F12     unknown</code></pre>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># This phyloseq object should NOT be formatted correctly </span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">data</span>(GlobalPatterns)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>GlobalPatterns <span class="sc">%&gt;%</span> sample_data <span class="sc">%&gt;%</span> .[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,<span class="dv">1</span><span class="sc">:</span><span class="fu">ncol</span>(.)]</span></code></pre></div>
+<pre><code>##         X.SampleID  Primer Final_Barcode Barcode_truncated_plus_T
+## CL3            CL3 ILBC_01        AACGCA                   TGCGTT
+## CC1            CC1 ILBC_02        AACTCG                   CGAGTT
+## SV1            SV1 ILBC_03        AACTGT                   ACAGTT
+## M31Fcsw    M31Fcsw ILBC_04        AAGAGA                   TCTCTT
+##         Barcode_full_length SampleType
+## CL3             CTAGCGTGCGT       Soil
+## CC1             CATCGACGAGT       Soil
+## SV1             GTACGCACAGT       Soil
+## M31Fcsw         TCGACATCTCT      Feces
+##                                        Description
+## CL3       Calhoun South Carolina Pine soil, pH 4.9
+## CC1       Cedar Creek Minnesota, grassland, pH 6.1
+## SV1     Sevilleta new Mexico, desert scrub, pH 8.3
+## M31Fcsw    M3, Day 1, fecal swab, whole body study</code></pre>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">tryCatch</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">physeq_format</span>(GlobalPatterns),</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="at">error =</span> <span class="cf">function</span>(e) e</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## &lt;simpleError in physeq_format(GlobalPatterns): No &quot;Buoyant_density&quot; column found in metadata&gt;</code></pre>
+</div>
+<div id="parsing-the-dataset" class="section level2">
+<h2>Parsing the dataset</h2>
+<p>For most of the analyses in <code>HTSSIP</code>, the gradient
+fraction samples of each labeled-treatment gradient is compared to its
+corresponding control. For example, the dataset that we’ve been looking
+at has 4 comparisons:</p>
+<ol style="list-style-type: decimal">
+<li>12C-Con_Day3 vs 13C-Glu_Day3</li>
+<li>12C-Con_Day3 vs 13C-Cel_Day3</li>
+<li>12C-Con_Day14 vs 13C-Glu_Day14</li>
+<li>12C-Con_Day14 vs 13C-Cel_Day14</li>
+</ol>
+<blockquote>
+<p>Note that the same 12C-control is used for both treatments because
+both recieved glucose &amp; cellulose, but only 1 substrate was
+isotopically labeled in each.</p>
+</blockquote>
+<p>So to subset the data with the <code>phyloseq</code> package, we can
+use the <code>prune_samples()</code> function to subset the dataset:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>m <span class="ot">=</span> <span class="fu">sample_data</span>(physeq_S2D2)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>physeq_13C.Glu_D3 <span class="ot">=</span> <span class="fu">prune_samples</span>((m<span class="sc">$</span>Substrate<span class="sc">==</span><span class="st">&#39;12C-Con&#39;</span> <span class="sc">&amp;</span> m<span class="sc">$</span>Day<span class="sc">==</span><span class="dv">3</span>) <span class="sc">|</span> (m<span class="sc">$</span>Substrate<span class="sc">==</span><span class="st">&#39;13C-Glu&#39;</span> <span class="sc">&amp;</span> m<span class="sc">$</span>Day<span class="sc">==</span><span class="dv">3</span>), physeq_S2D2)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>physeq_13C.Glu_D3</span></code></pre></div>
+<pre><code>## phyloseq-class experiment-level object
+## otu_table()   OTU Table:         [ 1072 taxa and 46 samples ]
+## sample_data() Sample Data:       [ 46 samples by 17 sample variables ]
+## tax_table()   Taxonomy Table:    [ 1072 taxa by 8 taxonomic ranks ]
+## phy_tree()    Phylogenetic Tree: [ 1072 tips and 1071 internal nodes ]</code></pre>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>physeq_13C.Cel_D14 <span class="ot">=</span> <span class="fu">prune_samples</span>((m<span class="sc">$</span>Substrate<span class="sc">==</span><span class="st">&#39;12C-Con&#39;</span> <span class="sc">&amp;</span> m<span class="sc">$</span>Day<span class="sc">==</span><span class="dv">3</span>) <span class="sc">|</span> (m<span class="sc">$</span>Substrate<span class="sc">==</span><span class="st">&#39;13C-Cel&#39;</span> <span class="sc">&amp;</span> m<span class="sc">$</span>Day<span class="sc">==</span><span class="dv">14</span>), physeq_S2D2)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>physeq_13C.Cel_D14</span></code></pre></div>
+<pre><code>## phyloseq-class experiment-level object
+## otu_table()   OTU Table:         [ 1072 taxa and 46 samples ]
+## sample_data() Sample Data:       [ 46 samples by 17 sample variables ]
+## tax_table()   Taxonomy Table:    [ 1072 taxa by 8 taxonomic ranks ]
+## phy_tree()    Phylogenetic Tree: [ 1072 tips and 1071 internal nodes ]</code></pre>
+<p>Writing a bunch of redundant code to make each subset is not a good
+method to subset the data if you have a bunch of subsets to make, so
+<code>HTSSIP</code> includes some functions to help.</p>
+<p>The expression used in the <code>prune_samples()</code> to subset the
+data can be generalized as:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>ex <span class="ot">=</span> <span class="st">&quot;(Substrate==&#39;12C-Con&#39; &amp; Day==&#39;${Day}&#39;) | (Substrate==&#39;${Substrate}&#39; &amp; Day == &#39;${Day}&#39;)&quot;</span></span></code></pre></div>
+<p>Now we need the parameters for each individual
+<code>prune_samples()</code> call. Then, we can iteratively insert these
+parameters into the expression in order create all of the subsets. This
+can be accomplished with:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>params <span class="ot">=</span> <span class="fu">get_treatment_params</span>(physeq_S2D2, <span class="fu">c</span>(<span class="st">&#39;Substrate&#39;</span>, <span class="st">&#39;Day&#39;</span>), <span class="st">&quot;Substrate != &#39;12C-Con&#39;&quot;</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>params</span></code></pre></div>
+<pre><code>##                    Substrate Day
+## 13C-Cel.D3.R1_F21    13C-Cel   3
+## 13C-Cel.D14.R1_F12   13C-Cel  14
+## 13C-Glu.D14.R1_F19   13C-Glu  14
+## 13C-Glu.D3.R1_F27    13C-Glu   3</code></pre>
+<p>Let’s use the expression and parameters to subset the phyloseq object
+into a list of phyloseq object subsets:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>physeq_S2D2_l <span class="ot">=</span> <span class="fu">phyloseq_subset</span>(physeq_S2D2, params, ex)</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>physeq_S2D2_l</span></code></pre></div>
+<pre><code>## $`(Substrate==&#39;12C-Con&#39; &amp; Day==&#39;3&#39;) | (Substrate==&#39;13C-Cel&#39; &amp; Day == &#39;3&#39;)`
+## phyloseq-class experiment-level object
+## otu_table()   OTU Table:         [ 1072 taxa and 46 samples ]
+## sample_data() Sample Data:       [ 46 samples by 17 sample variables ]
+## tax_table()   Taxonomy Table:    [ 1072 taxa by 8 taxonomic ranks ]
+## phy_tree()    Phylogenetic Tree: [ 1072 tips and 1071 internal nodes ]
+## 
+## $`(Substrate==&#39;12C-Con&#39; &amp; Day==&#39;14&#39;) | (Substrate==&#39;13C-Cel&#39; &amp; Day == &#39;14&#39;)`
+## phyloseq-class experiment-level object
+## otu_table()   OTU Table:         [ 1072 taxa and 46 samples ]
+## sample_data() Sample Data:       [ 46 samples by 17 sample variables ]
+## tax_table()   Taxonomy Table:    [ 1072 taxa by 8 taxonomic ranks ]
+## phy_tree()    Phylogenetic Tree: [ 1072 tips and 1071 internal nodes ]
+## 
+## $`(Substrate==&#39;12C-Con&#39; &amp; Day==&#39;14&#39;) | (Substrate==&#39;13C-Glu&#39; &amp; Day == &#39;14&#39;)`
+## phyloseq-class experiment-level object
+## otu_table()   OTU Table:         [ 1072 taxa and 47 samples ]
+## sample_data() Sample Data:       [ 47 samples by 17 sample variables ]
+## tax_table()   Taxonomy Table:    [ 1072 taxa by 8 taxonomic ranks ]
+## phy_tree()    Phylogenetic Tree: [ 1072 tips and 1071 internal nodes ]
+## 
+## $`(Substrate==&#39;12C-Con&#39; &amp; Day==&#39;3&#39;) | (Substrate==&#39;13C-Glu&#39; &amp; Day == &#39;3&#39;)`
+## phyloseq-class experiment-level object
+## otu_table()   OTU Table:         [ 1072 taxa and 46 samples ]
+## sample_data() Sample Data:       [ 46 samples by 17 sample variables ]
+## tax_table()   Taxonomy Table:    [ 1072 taxa by 8 taxonomic ranks ]
+## phy_tree()    Phylogenetic Tree: [ 1072 tips and 1071 internal nodes ]</code></pre>
+<p>With a list of phyloseq objects (1 list item per treatment-control
+comparison), we can use <code>lapply()</code> or a similar function to
+run analyses on each subset of the dataset.</p>
+</div>
+</div>
+<div id="references-for-methods-in-htssip" class="section level1">
+<h1>References for methods in HTSSIP</h1>
+<ul>
+<li><strong>HTS-SIP data exploration</strong>
+<ul>
+<li>Multiple window High Resolution Stable Isotope Probing (MW-HR-SIP)
+as described in <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC5882788/">Youngblut et
+al., 2017</a></li>
+</ul></li>
+<li><strong>HR-SIP</strong>
+<ul>
+<li>High Resolution Stable Isotope Probing (HR-SIP) as described in <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4867679/">Pepe-Ranney
+et al., 2016</a></li>
+</ul></li>
+<li><strong>MW-HR-SIP</strong>
+<ul>
+<li>Multiple window High Resolution Stable Isotope Probing (MW-HR-SIP)
+as described in <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC5882788/">Youngblut et
+al., 2017</a></li>
+</ul></li>
+<li><strong>q-SIP</strong>
+<ul>
+<li>Quantitative stable isotope probing (q-SIP) as described in <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4592864/">Hungate et
+al., 2015</a></li>
+</ul></li>
+</ul>
+</div>
+<div id="session-info" class="section level1">
+<h1>Session info</h1>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.5.3 (2026-03-11)
+## Platform: x86_64-conda-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS/LAPACK: /tmp/renv/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+## 
+## locale:
+## [1] C
+## 
+## time zone: America/Los_Angeles
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats     graphics  grDevices utils     datasets  methods   base     
+## 
+## other attached packages:
+## [1] phyloseq_1.54.2 HTSSIP_1.4.2    ggplot2_4.0.3   tidyr_1.3.2    
+## [5] dplyr_1.2.1    
+## 
+## loaded via a namespace (and not attached):
+##  [1] gtable_0.3.6        xfun_0.61           bslib_0.12.0       
+##  [4] rhdf5_2.54.1        Biobase_2.70.0      lattice_0.23-1     
+##  [7] rhdf5filters_1.22.0 vctrs_0.7.3         tools_4.5.3        
+## [10] generics_0.1.4      biomformat_1.38.3   stats4_4.5.3       
+## [13] parallel_4.5.3      tibble_3.3.1        cluster_2.1.8.3    
+## [16] pkgconfig_2.0.3     Matrix_1.7-6        data.table_1.18.6.1
+## [19] RColorBrewer_1.1-3  S7_0.2.2            S4Vectors_0.48.1   
+## [22] lifecycle_1.0.5     compiler_4.5.3      farver_2.1.2       
+## [25] stringr_1.6.0       Biostrings_2.78.0   Seqinfo_1.0.0      
+## [28] codetools_0.2-20    permute_0.9-10      htmltools_0.5.9    
+## [31] sass_0.4.10         yaml_2.3.12         pillar_1.11.1      
+## [34] crayon_1.5.3        jquerylib_0.1.4     MASS_7.3-66        
+## [37] cachem_1.1.0        vegan_2.7-5         iterators_1.0.14   
+## [40] foreach_1.5.2       nlme_3.1-170        tidyselect_1.2.1   
+## [43] digest_0.6.39       stringi_1.8.9       reshape2_1.4.5     
+## [46] purrr_1.2.2         labeling_0.4.3      splines_4.5.3      
+## [49] ade4_1.7-24         fastmap_1.2.0       grid_4.5.3         
+## [52] cli_3.6.6           magrittr_2.0.5      survival_3.8-12    
+## [55] ape_5.8-1           withr_3.0.3         scales_1.4.0       
+## [58] rmarkdown_2.32      XVector_0.50.0      igraph_2.3.4       
+## [61] multtest_2.66.0     evaluate_1.0.5      knitr_1.52         
+## [64] IRanges_2.44.0      mgcv_1.9-4          rlang_1.3.0        
+## [67] Rcpp_1.1.2          glue_1.8.1          BiocGenerics_0.56.0
+## [70] jsonlite_2.0.0      Rhdf5lib_1.32.0     R6_2.6.1           
+## [73] plyr_1.8.9</code></pre>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

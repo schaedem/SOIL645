@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Nick Youngblut" />
+
+<meta name="date" content="2026-11-13" />
+
+<title>Quantifying isotope incorporation</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Quantifying isotope incorporation</h1>
+<h4 class="author">Nick Youngblut</h4>
+<h4 class="date">2026-11-13</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+<li><a href="#dataset" id="toc-dataset">Dataset</a></li>
+<li><a href="#q-sip" id="toc-q-sip">q-SIP</a></li>
+<li><a href="#delta_bd" id="toc-delta_bd">delta_BD</a></li>
+<li><a href="#comparing-results" id="toc-comparing-results">Comparing
+results</a></li>
+<li><a href="#session-info" id="toc-session-info">Session info</a></li>
+</ul>
+</div>
+
+<hr />
+<div id="introduction" class="section level1">
+<h1>Introduction</h1>
+<p>There are two prevaling methods for using HTS-SIP data to estimate
+the amount of isotope that each OTU incorporated:</p>
+<ul>
+<li>q-SIP</li>
+<li>delta_BD (a complementary analysis to HR-SIP)
+<ul>
+<li>Note: delta_BD is formally written as: <span class="math inline">\(\Delta\hat{BD}\)</span></li>
+</ul></li>
+</ul>
+<p>In this vignette, we are going to show how to run both analyses and
+also compare the results a bit.</p>
+</div>
+<div id="dataset" class="section level1">
+<h1>Dataset</h1>
+<p>First, let’s load some packages including <code>HTSSIP</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(HTSSIP)</span></code></pre></div>
+<p>OK. We’re going to be using 2 data files:</p>
+<ul>
+<li>HTS-SIP data (phyloseq format)</li>
+<li>qPCR data (total 16S rRNA gene copies per gradient fraction)</li>
+</ul>
+<p>We’ll be using the dataset that we simulated in the <a href="./HTSSIP_sim.html">HTSSIP_sim</a> vignette.</p>
+<p>The phyloseq object is similar to the dataset in the other
+vignettes.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># HTS-SIP data</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>physeq_rep3</span></code></pre></div>
+<pre><code>## phyloseq-class experiment-level object
+## otu_table()   OTU Table:         [ 6 taxa and 144 samples ]
+## sample_data() Sample Data:       [ 144 samples by 5 sample variables ]</code></pre>
+<p>The associated qPCR data is a list of length = 2.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># qPCR data (list object)</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>physeq_rep3_qPCR <span class="sc">%&gt;%</span> names</span></code></pre></div>
+<pre><code>## [1] &quot;raw&quot;     &quot;summary&quot;</code></pre>
+<p>For the analyses in this vignette, we only need the ‘summary’
+table.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># qPCR data (list object)</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>physeq_rep3_qPCR_sum <span class="ot">=</span> physeq_rep3_qPCR<span class="sc">$</span>summary</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>physeq_rep3_qPCR_sum <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="at">n=</span><span class="dv">4</span>)</span></code></pre></div>
+<pre><code>##   IS_CONTROL                  Sample Buoyant_density qPCR_tech_rep_mean
+## 1      FALSE 13C-Glu_rep1_1.671712_2        1.671712           46598172
+## 2      FALSE 13C-Glu_rep1_1.671722_1        1.671722           42299449
+## 3      FALSE 13C-Glu_rep1_1.680311_3        1.680311           53536519
+## 4      FALSE 13C-Glu_rep1_1.683540_4        1.683540           51449609
+##   qPCR_tech_rep_sd     Gradient Fraction Treatment Replicate
+## 1          9055833 13C-Glu_rep1        2   13C-Glu         1
+## 2         16369298 13C-Glu_rep1        1   13C-Glu         1
+## 3         18265667 13C-Glu_rep1        3   13C-Glu         1
+## 4          3796576 13C-Glu_rep1        4   13C-Glu         1</code></pre>
+</div>
+<div id="q-sip" class="section level1">
+<h1>q-SIP</h1>
+<p>OK. Let’s quantify isotope incorporation witht the q-SIP method.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># transforming OTU counts</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>physeq_rep3_t <span class="ot">=</span> <span class="fu">OTU_qPCR_trans</span>(physeq_rep3, physeq_rep3_qPCR_sum)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co"># calculating atom fraction excess</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>atomX <span class="ot">=</span> <span class="fu">qSIP_atom_excess</span>(physeq_rep3_t,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>                         <span class="at">control_expr=</span><span class="st">&#39;Treatment==&quot;12C-Con&quot;&#39;</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>                         <span class="at">treatment_rep=</span><span class="st">&#39;Replicate&#39;</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>atomX <span class="sc">%&gt;%</span> names</span></code></pre></div>
+<pre><code>## [1] &quot;W&quot; &quot;A&quot;</code></pre>
+<p>The resulting list object contains 2 data.frames. We are interested
+in the ‘A’ table, which contains estimated BD shifts (Z) and atom
+fraction excess (A).</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>atomX<span class="sc">$</span>A <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="at">n=</span><span class="dv">4</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 4 x 9
+##   OTU    Wlab Wlight      Z    Gi Mlight Mheavymax  Mlab     A
+##   &lt;chr&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+## 1 OTU.1  1.72   1.70 0.0222 0.636   308.      318.  312. 0.412
+## 2 OTU.2  1.71   1.69 0.0117 0.586   308.      318.  310. 0.218
+## 3 OTU.3  1.73   1.70 0.0347 0.608   308.      318.  314. 0.644
+## 4 OTU.4  1.73   1.70 0.0261 0.705   308.      318.  313. 0.484</code></pre>
+<p>Next, let’s calculate bootstrap confidence intervales for the atom
+fraction excess estimations.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="co"># calculating bootstrapped CI values</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>df_atomX_boot <span class="ot">=</span> <span class="fu">qSIP_bootstrap</span>(atomX, <span class="at">n_boot=</span><span class="dv">100</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>df_atomX_boot <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="at">n=</span><span class="dv">4</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 4 x 11
+##   OTU    Wlab Wlight      Z    Gi Mlight Mheavymax  Mlab     A A_CI_low
+##   &lt;chr&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
+## 1 OTU.1  1.72   1.70 0.0222 0.636   308.      318.  312. 0.412  -0.0401
+## 2 OTU.2  1.71   1.69 0.0117 0.586   308.      318.  310. 0.218   0.121 
+## 3 OTU.3  1.73   1.70 0.0347 0.608   308.      318.  314. 0.644   0.431 
+## 4 OTU.4  1.73   1.70 0.0261 0.705   308.      318.  313. 0.484   0.337 
+## # i 1 more variable: A_CI_high &lt;dbl&gt;</code></pre>
+</div>
+<div id="delta_bd" class="section level1">
+<h1>delta_BD</h1>
+<p>Now for delta_BD. The setup is easier because we are not using qPCR
+data, just relative abundances from 16S rRNA sequence data.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>df_dBD <span class="ot">=</span> <span class="fu">delta_BD</span>(physeq_rep3, <span class="at">control_expr=</span><span class="st">&#39;Treatment==&quot;12C-Con&quot;&#39;</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>df_dBD <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="at">n=</span><span class="dv">4</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 4 x 4
+##   OTU   CM_treatment CM_control delta_BD
+##   &lt;chr&gt;        &lt;dbl&gt;      &lt;dbl&gt;    &lt;dbl&gt;
+## 1 OTU.1         1.72       1.69   0.0260
+## 2 OTU.2         1.70       1.69   0.0130
+## 3 OTU.3         1.74       1.69   0.0562
+## 4 OTU.4         1.73       1.71   0.0208</code></pre>
+</div>
+<div id="comparing-results" class="section level1">
+<h1>Comparing results</h1>
+<p>Let’s plot the data and compare all of the results. First, let’s join
+all of the data into one table for plotting. We’ll also format it for
+plotting.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="co"># checking &amp; joining data </span></span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(df_atomX_boot) <span class="sc">==</span> <span class="fu">nrow</span>(df_dBD))</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>df_j <span class="ot">=</span> dplyr<span class="sc">::</span><span class="fu">inner_join</span>(df_atomX_boot, df_dBD, <span class="fu">c</span>(<span class="st">&#39;OTU&#39;</span><span class="ot">=</span><span class="st">&#39;OTU&#39;</span>))</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(df_atomX_boot) <span class="sc">==</span> <span class="fu">nrow</span>(df_j))</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co"># formatting data for plotting</span></span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>df_j <span class="ot">=</span> df_j <span class="sc">%&gt;%</span></span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">OTU =</span> <span class="fu">reorder</span>(OTU, <span class="sc">-</span>delta_BD))</span></code></pre></div>
+<p>OK. Time to plot!</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="co"># plotting BD shift (Z)</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="fu">ggplot</span>(df_j, <span class="fu">aes</span>(OTU)) <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y=</span>Z), <span class="at">color=</span><span class="st">&#39;blue&#39;</span>) <span class="sc">+</span></span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y=</span>delta_BD), <span class="at">color=</span><span class="st">&#39;red&#39;</span>) <span class="sc">+</span></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept=</span><span class="dv">0</span>, <span class="at">linetype=</span><span class="st">&#39;dashed&#39;</span>, <span class="at">alpha=</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&#39;OTU&#39;</span>, <span class="at">y=</span><span class="st">&#39;BD shift (Z)&#39;</span>) <span class="sc">+</span></span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_blank</span>()</span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a>  )</span></code></pre></div>
+<p><img src="data:image/png;base64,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" /><!-- --></p>
+<p>In the figure, red points are delta_BD and blue points are q-SIP.
+It’s easy to see that delta_BD is a lot more variable than q-SIP. This
+is likely due to a high influence of compositional data artifacts on
+delta_BD versus q-SIP.</p>
+<p>Let’s make a boxplot to show the difference in estimation variance
+between the two methods.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="co"># plotting BD shift (Z): boxplots</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a><span class="do">## formatting the table</span></span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>df_j_g <span class="ot">=</span> df_j <span class="sc">%&gt;%</span></span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(OTU, Z, delta_BD) <span class="sc">%&gt;%</span></span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">gather</span>(Method, BD_shift, Z, delta_BD) <span class="sc">%&gt;%</span></span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Method =</span> <span class="fu">ifelse</span>(Method <span class="sc">==</span> <span class="st">&#39;Z&#39;</span>, <span class="st">&#39;q-SIP&#39;</span>, <span class="st">&#39;delta-BD&#39;</span>))</span>
+<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a><span class="do">## plotting </span></span>
+<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a><span class="fu">ggplot</span>(df_j_g, <span class="fu">aes</span>(Method, BD_shift)) <span class="sc">+</span></span>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept=</span><span class="dv">0</span>, <span class="at">linetype=</span><span class="st">&#39;dashed&#39;</span>, <span class="at">alpha=</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb18-13"><a href="#cb18-13" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&#39;Method&#39;</span>, <span class="at">y=</span><span class="st">&#39;BD shift (Z)&#39;</span>) <span class="sc">+</span></span>
+<span id="cb18-14"><a href="#cb18-14" tabindex="-1"></a>  <span class="fu">theme_bw</span>() </span></code></pre></div>
+<p><img src="data:image/png;base64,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" /><!-- --></p>
+<p>The boxplot helps to summarize how much more variance delta_BD
+produces versus q-SIP.</p>
+</div>
+<div id="session-info" class="section level1">
+<h1>Session info</h1>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.5.3 (2026-03-11)
+## Platform: x86_64-conda-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS/LAPACK: /tmp/renv/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+## 
+## locale:
+## [1] C
+## 
+## time zone: America/Los_Angeles
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats     graphics  grDevices utils     datasets  methods   base     
+## 
+## other attached packages:
+## [1] phyloseq_1.54.2 HTSSIP_1.4.2    ggplot2_4.0.3   tidyr_1.3.2    
+## [5] dplyr_1.2.1    
+## 
+## loaded via a namespace (and not attached):
+##  [1] ade4_1.7-24                 tidyselect_1.2.1           
+##  [3] farver_2.1.2                Biostrings_2.78.0          
+##  [5] S7_0.2.2                    fastmap_1.2.0              
+##  [7] digest_0.6.39               lifecycle_1.0.5            
+##  [9] cluster_2.1.8.3             survival_3.8-12            
+## [11] magrittr_2.0.5              compiler_4.5.3             
+## [13] rlang_1.3.0                 sass_0.4.10                
+## [15] tools_4.5.3                 utf8_1.2.6                 
+## [17] igraph_2.3.4                yaml_2.3.12                
+## [19] data.table_1.18.6.1         knitr_1.52                 
+## [21] S4Arrays_1.10.1             labeling_0.4.3             
+## [23] DelayedArray_0.36.1         plyr_1.8.9                 
+## [25] RColorBrewer_1.1-3          abind_1.4-8                
+## [27] BiocParallel_1.44.0         withr_3.0.3                
+## [29] purrr_1.2.2                 BiocGenerics_0.56.0        
+## [31] grid_4.5.3                  stats4_4.5.3               
+## [33] multtest_2.66.0             biomformat_1.38.3          
+## [35] Rhdf5lib_1.32.0             scales_1.4.0               
+## [37] iterators_1.0.14            MASS_7.3-66                
+## [39] SummarizedExperiment_1.40.0 cli_3.6.6                  
+## [41] rmarkdown_2.32              vegan_2.7-5                
+## [43] crayon_1.5.3                generics_0.1.4             
+## [45] reshape2_1.4.5              ape_5.8-1                  
+## [47] cachem_1.1.0                rhdf5_2.54.1               
+## [49] stringr_1.6.0               splines_4.5.3              
+## [51] parallel_4.5.3              XVector_0.50.0             
+## [53] matrixStats_1.5.0           vctrs_0.7.3                
+## [55] Matrix_1.7-6                jsonlite_2.0.0             
+## [57] IRanges_2.44.0              S4Vectors_0.48.1           
+## [59] coenocliner_0.2-4           locfit_1.5-9.12            
+## [61] foreach_1.5.2               jquerylib_0.1.4            
+## [63] glue_1.8.1                  codetools_0.2-20           
+## [65] stringi_1.8.9               gtable_0.3.6               
+## [67] GenomicRanges_1.62.1        tibble_3.3.1               
+## [69] pillar_1.11.1               htmltools_0.5.9            
+## [71] Seqinfo_1.0.0               rhdf5filters_1.22.0        
+## [73] R6_2.6.1                    doParallel_1.0.17          
+## [75] evaluate_1.0.5              lattice_0.23-1             
+## [77] Biobase_2.70.0              bslib_0.12.0               
+## [79] Rcpp_1.1.2                  SparseArray_1.10.10        
+## [81] nlme_3.1-170                permute_0.9-10             
+## [83] mgcv_1.9-4                  DESeq2_1.50.2              
+## [85] xfun_0.61                   MatrixGenerics_1.22.0      
+## [87] pkgconfig_2.0.3</code></pre>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
