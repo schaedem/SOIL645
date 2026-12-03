@@ -1,7 +1,7 @@
 HTSSIP 1.4.2
 ====================================
 
-**This is an unofficial update of the HTSSIP package, not the original.** HTSSIP was written by Nicholas Youngblut and Samuel Barnett in the Buckley Lab at Cornell University. If you use it, please cite the original package:
+**This is an unofficial update of the HTSSIP package, not the original.** If you use it, please cite the original package:
 
 > Youngblut ND, Barnett SE, Buckley DH (2018) HTSSIP: An R package for analysis of high throughput sequencing data from nucleic acid stable isotope probing (SIP) experiments. PLoS ONE 13(1): e0189616. https://doi.org/10.1371/journal.pone.0189616
 
@@ -10,7 +10,7 @@ The original package is on [CRAN](https://cran.r-project.org/package=HTSSIP) and
 
 ## Why this update
 
-HTSSIP 1.4.1, the last release, stops with errors on current R. dplyr 1.2 made the older "underscore" functions (`mutate_()`, `filter_()`, `group_by_()` and others) defunct, and HTSSIP uses them throughout. Version 1.4.2 was prepared for SOIL 645 (Soil Microbial Ecology) so that HTSSIP runs on current R. The changes are:
+HTSSIP 1.4.1, the last release, stops with errors on current R. dplyr 1.2 made the older "underscore" functions (`mutate_()`, `filter_()`, `group_by_()` and others) defunct, and HTSSIP uses them throughout. The changes are:
 
 * All defunct dplyr and tidyr functions were replaced with their current equivalents, and lazyeval was replaced with rlang.
 * Bug fix: `BD_shift()` ignored its `method` argument and always used weighted UniFrac, which needs a phylogenetic tree. It now uses the distance you ask for, so `method = "bray"` works on data without a tree.
@@ -34,13 +34,6 @@ from nucleotide stable isotope probing (DNA- & RNA-SIP) experiments.
   * Quantitative stable isotope probing (q-SIP)
 
 
-## Documentation
-
-The original documentation is on [CRAN](https://cran.r-project.org/package=HTSSIP). A good place to start is the **HTSSIP introduction** vignette. The vignettes in this version were updated to run on current R.
-
-For references, see `References` in the **HTSSIP introduction** vignette.
-
-
 ## Installation
 
 HTSSIP needs DESeq2 and phyloseq from Bioconductor:
@@ -53,5 +46,5 @@ BiocManager::install(c("DESeq2", "phyloseq"))
 Then install this updated version from GitHub:
 
 ```R
-remotes::install_github("GITHUB_USER/HTSSIP")
+remotes::install_github("schaedem/SOIL645/HTSSIP_1.4.2")
 ```
