@@ -11,7 +11,7 @@ Course materials for SOIL 645, including the DNA-SIP computing assignment.
 
 ## HTSSIP 1.4.2
 
-**This is an unofficial update of HTSSIP, not the original package.** HTSSIP was written by Nicholas Youngblut and Samuel Barnett in the Buckley Lab at Cornell University. If you use it, please cite the original:
+**This is an unofficial update of HTSSIP, not the original package.** If you use it, please cite the original:
 
 > Youngblut ND, Barnett SE, Buckley DH (2018) HTSSIP: An R package for analysis of high throughput sequencing data from nucleic acid stable isotope probing (SIP) experiments. PLoS ONE 13(1): e0189616. https://doi.org/10.1371/journal.pone.0189616
 
