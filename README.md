@@ -1,6 +1,6 @@
 # SOIL 645: Soil Microbial Ecology
 
-Course materials for SOIL 645, including the DNA-SIP computing assignment.
+Course materials for SOIL 645.
 
 ## Contents
 
